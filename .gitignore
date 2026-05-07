@@ -1,0 +1,65 @@
+# --- Cursor IDE (optional — not needed for build/run) ---
+.cursor/
+
+# --- Dependencies ---
+node_modules/
+
+# --- Environment & secrets (templates stay tracked) ---
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# --- Next.js ---
+.next/
+out/
+build/
+
+# --- Hardhat / Solidity (contracts/) ---
+contracts/artifacts/
+contracts/cache/
+contracts/typechain-types/
+contracts/coverage/
+contracts/deployments/
+
+# --- Logs & debug ---
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-debug.log*
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# --- IDE / editors ---
+.idea/
+*.swp
+*.swo
+.project
+.classpath
+.settings/
+
+# --- TypeScript ---
+*.tsbuildinfo
+
+# --- Vercel ---
+.vercel
+
+# --- Turbo / misc tooling ---
+.turbo
+*.pem
+
+# --- Local agent / build checkpoints (if present) ---
+.ritual-build/
+
+# --- Yarn / PnP (if used) ---
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions

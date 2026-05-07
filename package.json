@@ -1,0 +1,13 @@
+{
+  "name": "ritual-meme-arena",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "contracts"
+  ],
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "tailwindcss": "^4"
+  }
+}
+

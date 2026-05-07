@@ -1,0 +1,304 @@
+@import "tailwindcss";
+
+:root {
+  /* ritual-app palette (ported) */
+  --ritual-void: #050508;
+  --ritual-deep: #12141c;
+  --ritual-surface: #1a1d28;
+  --ritual-border: #2a2f3f;
+  --ritual-mist: #8b92a8;
+  --ritual-ember: #c45c26;
+  --ritual-gold: #d4a574;
+  --ritual-bone: #e8dcc8;
+  --ritual-accent: #7c3aed;
+  --ritual-accent-2: #22d3ee;
+  --ritual-glow: rgba(167, 139, 250, 0.08);
+  --ritual-glow-2: rgba(34, 211, 238, 0.06);
+
+  --background: var(--ritual-void);
+  --foreground: var(--ritual-bone);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+}
+
+::selection {
+  background: rgba(124, 58, 237, 0.35);
+  color: white;
+}
+
+@layer base {
+  input:not([type='checkbox']):not([type='radio']),
+  textarea {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.25);
+    border-color: rgba(34, 211, 238, 0.35);
+  }
+}
+
+@layer components {
+  .arena-bg {
+    background:
+      radial-gradient(900px circle at 22% 0%, rgba(124, 58, 237, 0.18), transparent 46%),
+      radial-gradient(720px circle at 78% 8%, rgba(34, 211, 238, 0.12), transparent 44%),
+      radial-gradient(900px circle at 50% 110%, rgba(212, 165, 116, 0.08), transparent 50%),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04), transparent 24%);
+  }
+
+  .arena-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(closest-side at 50% 20%, rgba(0, 0, 0, 0.95), transparent 78%);
+  }
+
+  .arena-noise {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.12;
+    mix-blend-mode: overlay;
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.03) 0px,
+        rgba(255, 255, 255, 0.03) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+  }
+
+  .arena-card {
+    border-radius: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.085);
+    background:
+      radial-gradient(800px circle at 18% 8%, rgba(124, 58, 237, 0.12), transparent 52%),
+      radial-gradient(700px circle at 84% 22%, rgba(34, 211, 238, 0.08), transparent 50%),
+      rgba(9, 9, 20, 0.56);
+    backdrop-filter: blur(26px);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+      0 0 0 1px rgba(255, 255, 255, 0.03),
+      0 16px 46px -26px rgba(0, 0, 0, 0.74);
+  }
+
+  .arena-card-hover {
+    transition: border-color 0.25s ease-out, box-shadow 0.25s ease-out, transform 0.25s ease-out;
+  }
+  .arena-card-hover:hover {
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+      0 0 0 1px rgba(167, 139, 250, 0.16),
+      0 0 0 1px rgba(34, 211, 238, 0.08),
+      0 18px 52px -28px rgba(0, 0, 0, 0.78);
+    transform: translateY(-1px);
+  }
+  .arena-card-hover:active {
+    transform: translateY(0);
+  }
+
+  .glass-panel {
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(9, 9, 20, 0.55);
+    backdrop-filter: blur(24px);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+      0 0 0 1px rgba(124, 58, 237, 0.06),
+      0 12px 40px -18px rgba(0, 0, 0, 0.55);
+  }
+
+  .glass-panel-hover {
+    transition: border-color 0.3s ease-out, box-shadow 0.3s ease-out, transform 0.3s ease-out;
+  }
+  .glass-panel-hover:hover {
+    border-color: rgba(196, 181, 253, 0.22);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
+      0 0 0 1px rgba(167, 139, 250, 0.18),
+      0 0 32px rgba(124, 58, 237, 0.1);
+    transform: translateY(-1px);
+  }
+  .glass-panel-hover:active {
+    transform: translateY(0);
+  }
+
+  .ritual-logo-scene {
+    perspective: 1000px;
+    perspective-origin: 50% 45%;
+    width: 100%;
+    min-height: 10rem;
+    display: grid;
+    place-items: center;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+  .ritual-logo-scene--preloader {
+    min-height: unset;
+    width: auto;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .ritual-logo-scene--header {
+    min-height: unset;
+    width: auto;
+    padding-top: 0;
+    padding-bottom: 0;
+    place-items: center;
+  }
+
+  .ritual-logo-spin {
+    width: 140px;
+    height: 140px;
+    transform-style: preserve-3d;
+    transform-origin: center center;
+    animation: ritual-logo-spin-y 5.5s linear infinite;
+    will-change: transform;
+  }
+  .ritual-logo-spin--preloader {
+    animation: ritual-logo-spin-y 3.2s linear infinite;
+  }
+  .ritual-logo-spin--header {
+    animation: ritual-logo-spin-y 3.2s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ritual-logo-spin {
+      animation: none;
+    }
+  }
+
+  .ritual-logo-stack {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+  }
+  .ritual-logo-stack img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 8px 28px rgba(100, 70, 180, 0.35));
+  }
+  .ritual-logo-stack img:nth-child(1) {
+    opacity: 0.22;
+    transform: translateZ(-28px) scale(0.92);
+  }
+  .ritual-logo-stack img:nth-child(2) {
+    opacity: 0.4;
+    transform: translateZ(-14px) scale(0.96);
+  }
+  .ritual-logo-stack img:nth-child(3) {
+    opacity: 1;
+    transform: translateZ(0);
+  }
+
+  .ritual-logo-stack--header img {
+    filter: drop-shadow(0 2px 10px rgba(201, 162, 39, 0.42));
+  }
+  .ritual-logo-stack--header img:nth-child(1) {
+    transform: translateZ(-10px) scale(0.92);
+  }
+  .ritual-logo-stack--header img:nth-child(2) {
+    transform: translateZ(-5px) scale(0.96);
+  }
+  .ritual-logo-stack--header img:nth-child(3) {
+    transform: translateZ(0);
+  }
+
+  .landing-vignette {
+    box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.45);
+  }
+}
+
+@keyframes ritual-logo-spin-y {
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+@keyframes preloader-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+@keyframes ritual-preloader-shimmer {
+  0% {
+    background-position: 160% center;
+  }
+  100% {
+    background-position: -160% center;
+  }
+}
+
+@keyframes ritual-pop {
+  0% {
+    transform: translateY(6px) scale(0.985);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-ritual-pop {
+  animation: ritual-pop 320ms ease-out both;
+}
+
+/* Wordmark: silver sweep animation (ported) */
+.ritual-mark-mono {
+  background: linear-gradient(
+    118deg,
+    #1c1c1e 0%,
+    #5c5c5e 14%,
+    #e8e8ea 32%,
+    #ffffff 44%,
+    #9a9a9c 52%,
+    #f2f2f4 64%,
+    #2a2a2c 78%,
+    #d0d0d2 90%,
+    #0e0e10 100%
+  );
+  background-size: 260% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ritual-preloader-shimmer 3.2s ease-in-out infinite;
+  filter: contrast(1.12);
+}
